@@ -1,0 +1,131 @@
+"use client";
+
+import { ChecksUserPermission } from "@/lib/session-manager";
+import Image from "next/image";
+import Link from "next/link";
+import { PERMISSION_CODES } from "@/lib/permissions-code";
+import React from "react";
+import { redirect } from "next/navigation";
+import { useSession } from "next-auth/react";
+
+export default function AdminDashboard () {
+  const session = useSession();
+
+  if(session.status === "unauthenticated") {
+    redirect("/login");
+  }
+
+  return (
+    <main className="flex flex-col justify-start  bg-[url('/background.svg')] bg-cover  bg-repeat min-w-screen min-h-screen">
+      <div className="text-lg font-semibold text-gray2 animate-[bounce_2s_ease-in-out] bg-transwhite shadow-lg rounded-lg p-5 m-2 w-full">
+          Welcome <span className="text-main font-bold">Jane Doe</span>
+      </div>
+
+      <div className=" sm:grid sm:grid-cols-3 justify-center items-center  bg-transwhite gap-4   shadow-lg rounded-lg mx-[10%] px-[5%]">
+        {ChecksUserPermission(PERMISSION_CODES.CREATE_BOOK) ||
+          ChecksUserPermission(PERMISSION_CODES.READ_BOOK) ||
+          ChecksUserPermission(PERMISSION_CODES.UPDATE_BOOK) ||
+          ChecksUserPermission(PERMISSION_CODES.DELETE_BOOK) ? (
+            <Link
+              className="py-8 px-10 text-center border border-white shadow-lg bg-white my-6 items-center flex flex-col rounded-3xl mx-4"
+              href="/admin/books"
+            >
+              <Image src="/img/books.png" alt="Logo" width={64} height={64} />
+              <h3 className="mt-4 font-bold text-sm text-black">Books</h3>
+            </Link>
+          ) : (
+            ""
+          )}
+        {ChecksUserPermission(PERMISSION_CODES.CREATE_ORDER) ||
+          ChecksUserPermission(PERMISSION_CODES.READ_ORDER) ||
+          ChecksUserPermission(PERMISSION_CODES.UPDATE_ORDER) ||
+          ChecksUserPermission(PERMISSION_CODES.DELETE_ORDER) ? (
+            <Link
+              className="py-8 px-10 text-center border border-white shadow-lg bg-white my-6 items-center flex flex-col rounded-3xl mx-4"
+              href="/admin/orders"
+            >
+              <Image src="/img/orders.png" alt="Logo" width={64} height={64} />
+              <h3 className="mt-4 font-bold text-sm text-black">Orders</h3>
+            </Link>
+          ) : (
+            ""
+          )}
+        {ChecksUserPermission(PERMISSION_CODES.CREATE_USER) ||
+          ChecksUserPermission(PERMISSION_CODES.READ_USER) ||
+          ChecksUserPermission(PERMISSION_CODES.UPDATE_USER) ||
+          ChecksUserPermission(PERMISSION_CODES.DELETE_USER) ? (
+            <Link
+              className="py-8 px-10 text-center border border-white shadow-lg bg-white my-6 items-center flex flex-col rounded-3xl mx-4"
+              href="/admin/users"
+            >
+              <Image src="/img/users.png" alt="Logo" width={64} height={64} />
+              <h3 className="mt-4 font-bold text-sm text-black">Users</h3>
+            </Link>
+          ) : (
+            ""
+          )}
+
+        {ChecksUserPermission(PERMISSION_CODES.CREATE_DISCOUNT) ||
+          ChecksUserPermission(PERMISSION_CODES.READ_DISCOUNT) ||
+          ChecksUserPermission(PERMISSION_CODES.UPDATE_DISCOUNT) ||
+          ChecksUserPermission(PERMISSION_CODES.DELETE_DISCOUNT) ? (
+            <Link
+              className="py-8 px-10 text-center border border-white shadow-lg bg-white my-6 items-center flex flex-col rounded-3xl mx-4"
+              href="/admin/discounts"
+            >
+              <Image
+                src="/img/discounts.png"
+                alt="Logo"
+                width={64}
+                height={64}
+              />
+              <h3 className="mt-4 font-bold text-sm text-black">Discounts</h3>
+            </Link>
+          ) : (
+            ""
+          )}
+        {ChecksUserPermission(PERMISSION_CODES.CREATE_TRANSACTION) ||
+          ChecksUserPermission(PERMISSION_CODES.READ_TRANSACTOIN) ||
+          ChecksUserPermission(PERMISSION_CODES.UPDATE_TRANSACTION) ||
+          ChecksUserPermission(PERMISSION_CODES.DELETE_TRANSACTION) ? (
+            <Link
+              className="py-8 px-10 text-center border border-white shadow-lg bg-white my-6 items-center flex flex-col rounded-3xl mx-4"
+              href="/admin/transactions"
+            >
+              <Image
+                src="/img/transaction.png"
+                alt="Logo"
+                width={64}
+                height={64}
+              />
+              <h3 className="mt-4 font-bold text-sm text-black">
+                Transactions
+              </h3>
+            </Link>
+          ) : (
+            ""
+          )}
+        {ChecksUserPermission(PERMISSION_CODES.CREATE_CONSTANT) ||
+          ChecksUserPermission(PERMISSION_CODES.READ_CONSTANT) ||
+          ChecksUserPermission(PERMISSION_CODES.UPDATE_CONSTANT) ||
+          ChecksUserPermission(PERMISSION_CODES.DELETE_CONSTANT) ? (
+            <Link
+              className="py-8 px-10 text-center border border-white shadow-lg bg-white my-6 items-center flex flex-col rounded-3xl mx-4"
+              href="/admin/constants"
+            >
+              <Image
+                src="/img/constants.png"
+                alt="Logo"
+                width={64}
+                height={64}
+              />
+              <h3 className="mt-4 font-bold text-sm text-black">Constants</h3>
+            </Link>
+          ) : (
+            ""
+          )}
+      </div>
+    </main>
+  );
+}
+
